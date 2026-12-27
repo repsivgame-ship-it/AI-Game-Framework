@@ -1,10 +1,10 @@
 # AI Game Framework
 
-GitHub Actions toolkit for AI-authored 2D and 3D games. Separate from Sandboxgameengine. No paid AI API, no dashboard and no new renderer.
+GitHub Actions toolkit for AI-authored 2D and 3D games. Separate from Sandboxgameengine. No paid AI API, no dashboard and no new renderer. The specification is documented in schema/game.schema.json; 2D platform example demonstrates an imported original token asset and a plugin.
 
 ## Create a game
 1. Edit game.json (or copy an example to games/name.json). AI agents can see AGENTS.md.
-2. Open **Actions → Build and verify games → Run workflow**, select configuration path.
+2. Open **Actions → Build and verify games → Run workflow**, select configuration path, or paste a complete game JSON into `config_json`. Inline JSON overrides the path; nothing is committed.
 3. Download the game artifact after successful test, unpack game.zip and serve the directory using e.g. python -m http.server 8000. Open localhost:8000. Games are bundled for offline use via local HTTP; no runtime CDN required.
 
 ## What's included
@@ -13,7 +13,7 @@ GitHub Actions toolkit for AI-authored 2D and 3D games. Separate from Sandboxgam
 - Seeded layouts, configurable collectible goals, motion, touch controls, pause/restart, HUD.
 - Optional inventory, quest goal, economy, timer, save and dialogue state.
 - Trusted JS plugins, local visual asset pipeline and hash-checked HTTPS asset imports.
-- Automatic unit tests and Chromium gameplay smoke tests, screenshots and ZIP export.
+- Automatic unit tests and Chromium gameplay smoke tests, screenshots and ZIP export (configuration included separately).
 - Push/PR builds of all four examples and manual config selection.
 
 These are functional starter templates with stylized procedural visuals, not photorealistic games. The time-trial variant measures time rather than simulating vehicles. Advanced physics, NPC AI, multiplayer, Godot and high-quality asset libraries are not bundled yet.

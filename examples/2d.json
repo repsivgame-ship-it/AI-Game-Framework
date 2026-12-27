@@ -21,6 +21,16 @@
     "ground": "#517a9b",
     "accent": "#ffc365"
   },
-  "assets": [],
-  "plugins": []
+  "assets": [
+    {
+      "name": "relay-token.svg",
+      "path": "assets/relay-token.svg",
+      "sha256": "88dd5cd9426ab3e2ab284ca591d038c7ea01ad9ad712616ad974eed92efb86cc",
+      "license": "CC0-1.0",
+      "credit": "Original AI Game Framework token artwork"
+    }
+  ],
+  "plugins": [
+    "plugins/example.mjs"
+  ]
 }
