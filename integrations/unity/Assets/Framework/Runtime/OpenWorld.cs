@@ -3,9 +3,12 @@ using UnityEngine;
 namespace AIGameFramework {
  public sealed class OpenWorld : MonoBehaviour {
   public WorldConfig config; public Transform avatar,vehicle; public CharacterController controller; public Rigidbody carBody;
-  public Camera followCamera; public Transform marker; public Animation avatarAnimation;
+  public Camera followCamera; public Transform marker; public Animation avatarAnimation; public Animator animator;
   public string idleClip,walkClip,runClip;
-  private bool driving, paused; private int mission, credits; private float yaw,pitch=18,velocity,fall; private string lastClip="";
+  private Vector3 lastMouse;private bool wasOrbit;private bool driving, paused; private int mission, credits; private float yaw,pitch=18,velocity,fall; private string lastClip="";
+  #if UNITY_WEBGL && !UNITY_EDITOR
+  [System.Runtime.InteropServices.DllImport("__Internal")] private static extern void AIGFReport(float x,float y,float z,int inCar,int nearby,int completed,int balance);
+#endif
   public bool Driving=>driving; public int Completed=>mission; public int Credits=>credits;
   private bool Saving=>Array.IndexOf(config.modules,"save")>=0;
   string SaveKey=> "aigf."+config.title+".";
@@ -16,13 +19,13 @@ namespace AIGameFramework {
    if(!driving){if(!CanEnter())return false; driving=true;avatar.gameObject.SetActive(false);velocity=0;return true;}
    var p=vehicle.position+vehicle.right*2.7f+Vector3.up*.2f;
    if(Physics.CheckCapsule(p+Vector3.up*.4f,p+Vector3.up*1.25f,.28f,~0,QueryTriggerInteraction.Ignore))return false;
-   driving=false;velocity=0;carBody.linearVelocity=Vector3.zero;avatar.position=p;avatar.gameObject.SetActive(true);return true;
+   driving=false;velocity=0;carBody.linearVelocity=Vector3.zero;lastClip="";avatar.position=p;avatar.gameObject.SetActive(true);return true;
   }
   void Update(){
    if(Input.GetKeyDown(KeyCode.Escape))paused=!paused;
    if(paused)return;
    if(Input.GetKeyDown(KeyCode.E))ToggleVehicle();
-   if(Input.GetMouseButton(1)){yaw+=Input.GetAxis("Mouse X")*3;pitch=Mathf.Clamp(pitch-Input.GetAxis("Mouse Y")*3,5,55);}
+   var mouse=Input.mousePosition;if(Input.GetMouseButton(1)&&Input.GetMouseButton(1)==wasOrbit){var d=mouse-lastMouse;yaw+=d.x*.25f;pitch=Mathf.Clamp(pitch-d.y*.25f,5,55);}lastMouse=mouse;wasOrbit=Input.GetMouseButton(1);
    if(!driving){
     float x=(Input.GetKey(KeyCode.D)||Input.GetKey(KeyCode.RightArrow)?1:0)-(Input.GetKey(KeyCode.A)||Input.GetKey(KeyCode.LeftArrow)?1:0);
     float z=(Input.GetKey(KeyCode.W)||Input.GetKey(KeyCode.UpArrow)?1:0)-(Input.GetKey(KeyCode.S)||Input.GetKey(KeyCode.DownArrow)?1:0);
@@ -33,11 +36,14 @@ namespace AIGameFramework {
     if(direction.sqrMagnitude>.01f)avatar.rotation=Quaternion.Slerp(avatar.rotation,Quaternion.LookRotation(direction),Time.deltaTime*12);
     Animate(direction.sqrMagnitude>.01f?(run?runClip:walkClip):idleClip);
    }
-   CheckMission(driving?vehicle.position:avatar.position);
+   var current=driving?vehicle.position:avatar.position;CheckMission(current);
+#if UNITY_WEBGL && !UNITY_EDITOR
+   AIGFReport(current.x,current.y,current.z,driving?1:0,CanEnter()?1:0,mission,credits);
+#endif
   }
-  void Animate(string clip){if(avatarAnimation!=null&&!string.IsNullOrEmpty(clip)&&lastClip!=clip){avatarAnimation.CrossFade(clip,.15f);lastClip=clip;}}
+  void Animate(string clip){if(string.IsNullOrEmpty(clip)||lastClip==clip)return;if(avatarAnimation!=null)avatarAnimation.CrossFade(clip,.15f);else if(animator!=null)animator.CrossFade(clip,.15f,0);lastClip=clip;}
   void FixedUpdate(){
-   if(!driving||paused){if(!driving)velocity=0;return;}
+   if(paused){var stop=carBody.linearVelocity;stop.x=stop.z=0;carBody.linearVelocity=stop;return;}if(!driving){velocity=0;return;}
    int throttle=(Input.GetKey(KeyCode.W)||Input.GetKey(KeyCode.UpArrow)?1:0)-(Input.GetKey(KeyCode.S)||Input.GetKey(KeyCode.DownArrow)?1:0);
    int steer=(Input.GetKey(KeyCode.D)||Input.GetKey(KeyCode.RightArrow)?1:0)-(Input.GetKey(KeyCode.A)||Input.GetKey(KeyCode.LeftArrow)?1:0);
    float goal=throttle>=0?throttle*config.vehicle.speed:throttle*config.vehicle.speed*.35f;

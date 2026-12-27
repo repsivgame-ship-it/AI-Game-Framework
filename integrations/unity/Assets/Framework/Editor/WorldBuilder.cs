@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
+using UnityEditor.Animations;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -63,12 +64,18 @@ namespace AIGameFramework {
    var renderer=ScriptableObject.CreateInstance<UniversalRendererData>();FinishAsset(renderer,"Renderer");
    var urp=UniversalRenderPipelineAsset.Create(renderer);urp.supportsHDR=true;urp.msaaSampleCount=config.quality=="high"?4:2;urp.shadowDistance=config.quality=="high"?120:55;
    FinishAsset(urp,"URP");GraphicsSettings.defaultRenderPipeline=urp;QualitySettings.renderPipeline=urp;
+   // glTFast selects its material generator from the current render pipeline.
+   // Force model reimport after URP has been selected, not before.
+   foreach(string path in Directory.GetFiles("Assets/Art","*",SearchOption.AllDirectories)){
+    var ext=Path.GetExtension(path).ToLowerInvariant();
+    if(ext==".glb"||ext==".gltf")AssetDatabase.ImportAsset(path.Replace('\\','/'),ImportAssetOptions.ForceUpdate|ImportAssetOptions.ForceSynchronousImport);
+   }
    var sky=new Material(Shader.Find("Skybox/Panoramic"));sky.SetTexture("_MainTex",Load<Texture2D>(config.sky));sky.SetFloat("_Exposure",.9f);
    RenderSettings.skybox=sky;AssetDatabase.CreateAsset(sky,Generated+"/Sky.mat");RenderSettings.ambientMode=AmbientMode.Skybox;RenderSettings.ambientIntensity=1f;RenderSettings.reflectionIntensity=1;
    var light=new GameObject("Sun").AddComponent<Light>();light.type=LightType.Directional;light.color=new Color(1,.93f,.81f);light.intensity=2.3f;light.shadows=LightShadows.Soft;light.transform.rotation=Quaternion.Euler(43,-35,0);
    RenderSettings.sun=light;
    var volume=new GameObject("Color grading").AddComponent<Volume>();volume.isGlobal=true;var profile=ScriptableObject.CreateInstance<VolumeProfile>();FinishAsset(profile,"PostProcessing");volume.sharedProfile=profile;
-   var tone=profile.Add<Tonemapping>();tone.mode.Override(TonemappingMode.ACES);var bloom=profile.Add<Bloom>();bloom.intensity.Override(.16f);bloom.threshold.Override(1.3f);
+   var tone=profile.Add<Tonemapping>();tone.mode.Override(TonemappingMode.ACES);var bloom=profile.Add<Bloom>();bloom.intensity.Override(.16f);bloom.threshold.Override(1.3f);AssetDatabase.AddObjectToAsset(tone,profile);AssetDatabase.AddObjectToAsset(bloom,profile);EditorUtility.SetDirty(profile);
    var camera=new GameObject("Camera").AddComponent<Camera>();camera.tag="MainCamera";camera.fieldOfView=66;camera.nearClipPlane=.08f;camera.farClipPlane=900;camera.gameObject.AddComponent<AudioListener>();camera.GetUniversalAdditionalCameraData().renderPostProcessing=true;
    for(int i=0;i<config.surfaces.Length;i++){
     var s=config.surfaces[i];var o=GameObject.CreatePrimitive(PrimitiveType.Cube);o.name="Surface "+i;o.transform.position=WorldConfig.Vec(s.position);o.transform.localScale=WorldConfig.Vec(s.size);o.GetComponent<Renderer>().sharedMaterial=SurfaceMaterial(s,i);o.isStatic=true;
@@ -81,6 +88,13 @@ namespace AIGameFramework {
    var markerMat=new Material(Shader.Find("Universal Render Pipeline/Lit"));markerMat.SetColor("_BaseColor",new Color(1,.65f,.1f));markerMat.EnableKeyword("_EMISSION");markerMat.SetColor("_EmissionColor",new Color(1,.6f,.12f)*2);AssetDatabase.CreateAsset(markerMat,Generated+"/Marker.mat");marker.GetComponent<Renderer>().sharedMaterial=markerMat;
    var gameplay=new GameObject("Framework gameplay").AddComponent<OpenWorld>();gameplay.config=config;gameplay.avatar=avatar.transform;gameplay.vehicle=car.transform;gameplay.controller=controller;gameplay.carBody=rigidbody;gameplay.marker=marker.transform;gameplay.followCamera=camera;
    var anim=avatar.GetComponentInChildren<Animation>();if(anim!=null){gameplay.avatarAnimation=anim;foreach(AnimationState state in anim){string n=state.name.ToLowerInvariant();if(n.Contains("idle"))gameplay.idleClip=state.name;if(n.Contains("walk"))gameplay.walkClip=state.name;if(n.Contains("run"))gameplay.runClip=state.name;}}
+   var clips=AssetDatabase.LoadAllAssetsAtPath("Assets/Art/"+config.player.asset).OfType<AnimationClip>().Where(c=>!c.name.StartsWith("__")).ToArray();
+   if(anim==null&&clips.Length>0){
+    var animator=avatar.GetComponentInChildren<Animator>();if(animator==null)animator=avatar.transform.GetChild(0).gameObject.AddComponent<Animator>();
+    var ac=AnimatorController.CreateAnimatorControllerAtPath(Generated+"/Player.controller");
+    var sm=ac.layers[0].stateMachine;foreach(var clip in clips){var state=sm.AddState(clip.name);state.motion=clip;string n=clip.name.ToLowerInvariant();if(n.Contains("idle")){gameplay.idleClip=clip.name;sm.defaultState=state;}if(n.Contains("walk"))gameplay.walkClip=clip.name;if(n.Contains("run"))gameplay.runClip=clip.name;}
+    animator.runtimeAnimatorController=ac;animator.applyRootMotion=false;gameplay.animator=animator;
+   }
    camera.transform.position=avatar.transform.position+new Vector3(0,3,-6);camera.transform.LookAt(avatar.transform.position+Vector3.up);
    PlayerSettings.productName=config.title;PlayerSettings.companyName="AI Game Framework";
    AssetDatabase.SaveAssets();EditorSceneManager.SaveScene(scene,ScenePath);EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(ScenePath,true)};

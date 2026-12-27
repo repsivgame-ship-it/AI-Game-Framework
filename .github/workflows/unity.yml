@@ -7,6 +7,7 @@ on:
       - "unity-games/**"
       - "tools/unity_prepare.py"
       - "tests/test_unity_prepare.py"
+      - "tests/unity-browser.mjs"
       - ".github/workflows/unity.yml"
   workflow_dispatch:
     inputs:
@@ -105,7 +106,22 @@ jobs:
           cp unity-generated/ASSET-CREDITS.json unity-generated/BuildOutput/
           cp LICENSE unity-generated/BuildOutput/FRAMEWORK-LICENSE.txt
           (cd unity-generated/BuildOutput && zip -qr ../../Unity-Game.zip .)
+      - name: WebGL gameplay verification
+        if: inputs.target == 'WebGL'
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          node tests/unity-browser.mjs
       - uses: actions/upload-artifact@v4
+        if: success()
         with:
           name: Unity-Game-${{ inputs.target }}
-          path: Unity-Game.zip
+          path: |
+            Unity-Game.zip
+            unity-output/Unity-gameplay.png
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: Unity-build-diagnostics
+          path: unity-output/
+          if-no-files-found: ignore
