@@ -25,16 +25,17 @@ jobs:
         run: python3 games/westport/fetch-assets.py
       - name: Build browser game
         run: npx vite build games/westport/web --base=./ --outDir ../dist --emptyOutDir
+      - name: Export standalone web package
+        run: |
+          mkdir -p output
+          cp LICENSE games/westport/dist/FRAMEWORK-LICENSE.txt
+          (cd games/westport/dist && zip -qr ../../../output/Westport-Web.zip .)
       - name: Browser gameplay test
         run: |
           mkdir -p output
           npx playwright install --with-deps chromium
           set -o pipefail
           node games/westport/browser-test.mjs 2>&1 | tee output/westport.log
-      - name: Export standalone web package
-        run: |
-          cp LICENSE games/westport/dist/FRAMEWORK-LICENSE.txt
-          (cd games/westport/dist && zip -qr ../../../output/Westport-Web.zip .)
       - uses: actions/upload-artifact@v4
         with:
           name: Westport

@@ -2,7 +2,8 @@ import {Engine,Scene,ArcRotateCamera,HemisphericLight,DirectionalLight,ShadowGen
 import '@babylonjs/loaders/glTF';
 const $=id=>document.getElementById(id),canvas=$('view');
 const engine=new Engine(canvas,true,{preserveDrawingBuffer:true,stencil:true,adaptToDeviceRatio:false});
-engine.setHardwareScalingLevel(Math.max(1,window.devicePixelRatio/1.5));
+const qa=new URLSearchParams(location.search).has('qa');
+engine.setHardwareScalingLevel(qa?2:Math.max(1,window.devicePixelRatio/1.5));
 const scene=new Scene(engine);scene.clearColor=new Color4(.64,.79,.87,1);scene.fogMode=Scene.FOGMODE_EXP2;scene.fogDensity=.0039;scene.fogColor=new Color3(.64,.79,.87);
 scene.imageProcessingConfiguration.toneMappingEnabled=true;scene.imageProcessingConfiguration.toneMappingType=ImageProcessingConfiguration.TONEMAPPING_ACES;scene.imageProcessingConfiguration.exposure=1.1;
 scene.environmentIntensity=.75;
@@ -10,7 +11,7 @@ const cam=new ArcRotateCamera('follow',-Math.PI/2,1.18,7.8,new Vector3(0,1.4,0),
 cam.lowerRadiusLimit=4.5;cam.upperRadiusLimit=17;cam.lowerBetaLimit=.62;cam.upperBetaLimit=1.48;cam.wheelPrecision=30;cam.panningSensibility=0;cam.minZ=.08;cam.maxZ=360;cam.attachControl(canvas,true);cam.inputs.removeByType('ArcRotateCameraKeyboardMoveInput');
 const ambient=new HemisphericLight('sky',new Vector3(0,1,0),scene);ambient.intensity=.85;ambient.groundColor=new Color3(.22,.27,.25);
 const sun=new DirectionalLight('sun',new Vector3(-.6,-1,.38),scene);sun.intensity=2.2;sun.position=new Vector3(65,100,-45);sun.diffuse=new Color3(1,.93,.8);
-const shadows=new ShadowGenerator(2048,sun);shadows.usePercentageCloserFiltering=true;shadows.filteringQuality=ShadowGenerator.QUALITY_MEDIUM;shadows.bias=.0008;shadows.normalBias=.02;
+const shadows=new ShadowGenerator(qa?512:2048,sun);shadows.usePercentageCloserFiltering=true;shadows.filteringQuality=ShadowGenerator.QUALITY_MEDIUM;shadows.bias=.0008;shadows.normalBias=.02;
 const art='./art/';const V=(x,y,z)=>new Vector3(x,y,z),C=x=>Color3.FromHexString(x);
 const keys=new Set();let mode='menu',carMode=false,money=0,job=0,velocity=0,heading=0,ready=false;
 const U=()=>Math.random();let seed=17;const R=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
@@ -162,8 +163,8 @@ async function init(){
  $('load-status').textContent='Fahrzeug und animierte Bewohner …';
  const [man,suit,woman,casual,carAsset,lamp,bench]=await Promise.all([
  loadAsset('actors/','man.glb'),loadAsset('actors/','man-in-suit.glb'),loadAsset('actors/','woman.glb'),loadAsset('actors/','woman-casual.glb'),loadAsset('models/','car.glb'),loadAsset('models/street_lamp_01/','street_lamp_01_1k.gltf'),loadAsset('models/painted_wooden_bench/','painted_wooden_bench_1k.gltf')]);
- player=instantiate(man,'player',V(6,.15,-3),1.81);playAnimation(player,'Idle');for(const m of player.node.getChildMeshes())shadows.addShadowCaster(m);
- car=instantiate(carAsset,'car',V(4,.15,0),4.4,'z');carRoot=car.node;carRoot.rotation.y=0;for(const m of carRoot.getChildMeshes())shadows.addShadowCaster(m);
+ player=instantiate(man,'player',V(4,.15,-2.5),1.81);playAnimation(player,'Idle');for(const m of player.node.getChildMeshes())shadows.addShadowCaster(m);
+ car=instantiate(carAsset,'car',V(2,.15,0),4.4,'z');carRoot=car.node;carRoot.rotation.y=0;for(const m of carRoot.getChildMeshes())shadows.addShadowCaster(m);
  for(let i=0;i<10;i++){let x=[-34,-26,-4,4,26,34][i%6];let z=-55+i*11;const p=instantiate([suit,woman,casual,man][i%4],'resident'+i,V(x,.15,z),1.65+(i%3)*.07);p.dir=i%2?1:-1;p.node.rotation.y=p.dir>0?0:Math.PI;playAnimation(p,'Walk');people.push(p)}
  for(let i=0;i<4;i++){const c=instantiate(carAsset,'traffic'+i,V([2,-2,32,-32][i],.02,-48+i*30),4.4,'z');c.dir=i%2?-1:1;c.speed=5+i;c.node.rotation.y=c.dir>0?0:Math.PI;moving.push(c)}
  for(let i=0;i<roads.length;i++)for(let j=0;j<roads.length-1;j++){
@@ -174,7 +175,7 @@ async function init(){
  await scene.whenReadyAsync();
  ready=true;$('loading').hidden=true;$('menu').hidden=false;
  window.__westport={get ready(){return ready},get mode(){return mode},get carMode(){return carMode},position:()=>{const p=carMode?carRoot.position:player.node.position;return {x:p.x,z:p.z}},get money(){return money},get job(){return job},get assets(){return {characters:people.length+1,vehicles:moving.length+1}}};
- engine.runRenderLoop(()=>{tick(Math.min(engine.getDeltaTime()/1000,.065));scene.render()});
+ engine.runRenderLoop(()=>{let dt=Math.min(engine.getDeltaTime()/1000,.5);while(dt>0){const step=Math.min(dt,.05);tick(step);dt-=step;}scene.render()});
 }
 addEventListener('resize',()=>engine.resize());
 init().catch(e=>{console.error(e);$('load-status').textContent='Fehler beim Laden: '+e.message;window.__westportError=e.message;});
