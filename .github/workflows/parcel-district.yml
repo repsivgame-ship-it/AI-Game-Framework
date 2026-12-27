@@ -1,0 +1,72 @@
+name: Parcel District - build and playtest
+on:
+  push:
+    branches: [main]
+    paths:
+      - "godot-projects/parcel-district/**"
+      - ".github/workflows/parcel-district.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  game:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GODOT_VERSION: '4.6-stable'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch official Godot and matching export templates
+        run: |
+          set -eux
+          url="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}"
+          curl -fL --retry 3 "$url/Godot_v${GODOT_VERSION}_linux.x86_64.zip" -o /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot-bin
+          chmod +x "/tmp/godot-bin/Godot_v${GODOT_VERSION}_linux.x86_64"
+          echo "GODOT_BIN=/tmp/godot-bin/Godot_v${GODOT_VERSION}_linux.x86_64" >> "$GITHUB_ENV"
+          curl -fL --retry 3 "$url/Godot_v${GODOT_VERSION}_export_templates.tpz" -o /tmp/templates.tpz
+          unzip -q /tmp/templates.tpz -d /tmp/godot-templates
+          mkdir -p "$HOME/.local/share/godot/export_templates/${GODOT_VERSION/-/.}"
+          mv /tmp/godot-templates/templates/* "$HOME/.local/share/godot/export_templates/${GODOT_VERSION/-/.}/"
+      - name: Import licensed models and export browser game
+        run: |
+          mkdir -p output
+          cp -r godot-projects/parcel-district output/project
+          python output/project/import_assets.py
+          bash tools/godot-build.sh output/project web output/web
+      - name: Native gameplay tests
+        run: |
+          set -o pipefail
+          "$GODOT_BIN" --headless --path output/project -- --self-test 2>&1 | tee output/gameplay.log
+          grep PARCEL_TEST_OK output/gameplay.log
+      - name: Browser playtest
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          node godot-projects/parcel-district/browser-test.mjs
+      - name: Package result
+        run: |
+          cp output/project/ASSET-CREDITS.json output/web/
+          cp LICENSE output/web/FRAMEWORK-LICENSE.txt
+          (cd output/web && zip -qr ../Parcel-District-Web.zip .)
+          (cd output/project && zip -qr ../Parcel-District-Source.zip . -x '.godot/*')
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Parcel-District
+          path: |
+            output/Parcel-District-Web.zip
+            output/Parcel-District-Source.zip
+            output/*.png
+            output/gameplay.log
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: Parcel-District-diagnostics
+          path: |
+            output/*.log
+            output/*.png
