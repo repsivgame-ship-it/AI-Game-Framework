@@ -1,0 +1,299 @@
+{
+  "title": "Marina Walk",
+  "engine": "unity",
+  "template": "3d-open-world",
+  "quality": "high",
+  "assetPack": "westport",
+  "assets": [],
+  "sky": "sky.hdr",
+  "modules": [
+    "walking",
+    "driving",
+    "missions",
+    "save"
+  ],
+  "player": {
+    "asset": "actors/man.glb",
+    "position": [
+      3,
+      0.1,
+      -4
+    ],
+    "size": 1.8,
+    "yaw": 0,
+    "collision": false,
+    "speed": 4
+  },
+  "vehicle": {
+    "asset": "models/car.glb",
+    "position": [
+      0,
+      0.12,
+      0
+    ],
+    "size": 4.4,
+    "yaw": 0,
+    "collision": true,
+    "speed": 17
+  },
+  "objects": [
+    {
+      "asset": "models/street_lamp_01/street_lamp_01_1k.gltf",
+      "position": [
+        -12,
+        0.12,
+        -24
+      ],
+      "size": 4.7,
+      "yaw": 0,
+      "collision": false
+    },
+    {
+      "asset": "models/painted_wooden_bench/painted_wooden_bench_1k.gltf",
+      "position": [
+        -10,
+        0.12,
+        -21
+      ],
+      "size": 1.8,
+      "yaw": 90,
+      "collision": true
+    },
+    {
+      "asset": "models/street_lamp_01/street_lamp_01_1k.gltf",
+      "position": [
+        -12,
+        0.12,
+        -8
+      ],
+      "size": 4.7,
+      "yaw": 0,
+      "collision": false
+    },
+    {
+      "asset": "models/painted_wooden_bench/painted_wooden_bench_1k.gltf",
+      "position": [
+        -10,
+        0.12,
+        -5
+      ],
+      "size": 1.8,
+      "yaw": 90,
+      "collision": true
+    },
+    {
+      "asset": "models/street_lamp_01/street_lamp_01_1k.gltf",
+      "position": [
+        -12,
+        0.12,
+        8
+      ],
+      "size": 4.7,
+      "yaw": 0,
+      "collision": false
+    },
+    {
+      "asset": "models/painted_wooden_bench/painted_wooden_bench_1k.gltf",
+      "position": [
+        -10,
+        0.12,
+        11
+      ],
+      "size": 1.8,
+      "yaw": 90,
+      "collision": true
+    },
+    {
+      "asset": "models/street_lamp_01/street_lamp_01_1k.gltf",
+      "position": [
+        -12,
+        0.12,
+        24
+      ],
+      "size": 4.7,
+      "yaw": 0,
+      "collision": false
+    },
+    {
+      "asset": "models/painted_wooden_bench/painted_wooden_bench_1k.gltf",
+      "position": [
+        -10,
+        0.12,
+        27
+      ],
+      "size": 1.8,
+      "yaw": 90,
+      "collision": true
+    },
+    {
+      "asset": "models/street_lamp_01/street_lamp_01_1k.gltf",
+      "position": [
+        12,
+        0.12,
+        -24
+      ],
+      "size": 4.7,
+      "yaw": 0,
+      "collision": false
+    },
+    {
+      "asset": "models/painted_wooden_bench/painted_wooden_bench_1k.gltf",
+      "position": [
+        10,
+        0.12,
+        -21
+      ],
+      "size": 1.8,
+      "yaw": 90,
+      "collision": true
+    },
+    {
+      "asset": "models/street_lamp_01/street_lamp_01_1k.gltf",
+      "position": [
+        12,
+        0.12,
+        -8
+      ],
+      "size": 4.7,
+      "yaw": 0,
+      "collision": false
+    },
+    {
+      "asset": "models/painted_wooden_bench/painted_wooden_bench_1k.gltf",
+      "position": [
+        10,
+        0.12,
+        -5
+      ],
+      "size": 1.8,
+      "yaw": 90,
+      "collision": true
+    },
+    {
+      "asset": "models/street_lamp_01/street_lamp_01_1k.gltf",
+      "position": [
+        12,
+        0.12,
+        8
+      ],
+      "size": 4.7,
+      "yaw": 0,
+      "collision": false
+    },
+    {
+      "asset": "models/painted_wooden_bench/painted_wooden_bench_1k.gltf",
+      "position": [
+        10,
+        0.12,
+        11
+      ],
+      "size": 1.8,
+      "yaw": 90,
+      "collision": true
+    },
+    {
+      "asset": "models/street_lamp_01/street_lamp_01_1k.gltf",
+      "position": [
+        12,
+        0.12,
+        24
+      ],
+      "size": 4.7,
+      "yaw": 0,
+      "collision": false
+    },
+    {
+      "asset": "models/painted_wooden_bench/painted_wooden_bench_1k.gltf",
+      "position": [
+        10,
+        0.12,
+        27
+      ],
+      "size": 1.8,
+      "yaw": 90,
+      "collision": true
+    }
+  ],
+  "surfaces": [
+    {
+      "position": [
+        0,
+        -0.3,
+        0
+      ],
+      "size": [
+        70,
+        0.6,
+        80
+      ],
+      "albedo": "textures/asphalt-diff.jpg",
+      "normal": "textures/asphalt-normal.jpg",
+      "arm": "textures/asphalt-arm.jpg",
+      "tiling": 9
+    },
+    {
+      "position": [
+        -15,
+        0.025,
+        0
+      ],
+      "size": [
+        10,
+        0.25,
+        80
+      ],
+      "albedo": "textures/pavement-diff.jpg",
+      "normal": "textures/pavement-normal.jpg",
+      "arm": "textures/pavement-arm.jpg",
+      "tiling": 4
+    },
+    {
+      "position": [
+        15,
+        0.025,
+        0
+      ],
+      "size": [
+        10,
+        0.25,
+        80
+      ],
+      "albedo": "textures/pavement-diff.jpg",
+      "normal": "textures/pavement-normal.jpg",
+      "arm": "textures/pavement-arm.jpg",
+      "tiling": 4
+    }
+  ],
+  "missions": [
+    {
+      "title": "Fahre zur n\u00f6rdlichen Promenade",
+      "position": [
+        0,
+        0,
+        27
+      ],
+      "radius": 3,
+      "reward": 150
+    },
+    {
+      "title": "Besuche die Sitzpl\u00e4tze",
+      "position": [
+        12,
+        0.2,
+        -8
+      ],
+      "radius": 3,
+      "reward": 200
+    },
+    {
+      "title": "Kehre zum Start zur\u00fcck",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "radius": 3,
+      "reward": 250
+    }
+  ]
+}

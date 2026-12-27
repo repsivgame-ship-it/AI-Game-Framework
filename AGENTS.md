@@ -6,7 +6,11 @@
 5. For new functionality add tests. Keep all custom games original. Do not touch the separate Sandboxgameengine repo.
 
 ## Real upstream tools (choose these first)
-- Read docs/TOOLCHAIN.md and integrations/catalog.json. Prefer a pinned Kenney Godot starter for genre-specific mechanics instead of rewriting controllers, racing, Match-3, city-building or scene setup. Download source ZIP, customize as an original game, then use custom Godot export.
+- Read docs/TOOLCHAIN.md and integrations/catalog.json. Prefer a pinned Kenney Godot starter for genre-specific mechanics instead of rewriting controllers, racing, Match-3 or scene setup. Download source ZIP, customize as an original game, then use custom Godot export.
 - For real visuals, use the asset catalog and Blender recipe pipeline; don't replace licensed artwork with simplistic primitives. For existing levels use Tiled and existing GLBs. Include credits and hashes.
 - Godot is an independent adapter with native scene/source projects; don't pretend game.json automatically converts all Babylon/Phaser scripts to Godot.
 - Run the corresponding GitHub Actions workflow and inspect errors, actual artifacts and licenses. Distinguish tested workflows from optional adapters.
+
+## Unity 6 (native, config-driven)
+- For visually ambitious 3D games choose Unity when an authorized editor is available. Read docs/UNITY.md; create unity-games/name.json with imported model roles, PBR surfaces, scene placements and missions. Use the existing reusable Runtime and Editor modules rather than writing another standalone game.
+- Run the Unity source workflow first, then the licensed native build when configured. Source ZIP validation is not Unity compilation or gameplay verification. Do not claim AAA output or a running Unity build unless the corresponding tests actually pass.

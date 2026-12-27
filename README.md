@@ -28,9 +28,12 @@ See AGENTS.md, core/config.mjs, plugins/example.mjs and assets/README.md. Plugin
 MIT for framework code; dependencies and imported assets retain their own licenses.
 
 ## Real toolchain expansion
-- **Godot**: five pinned upstream Kenney projects (3D platformer, racing, 2D match-3, city builder, 3D scene); custom project support and Web, Linux, Windows export.
+- **Godot**: four pinned upstream Kenney starter projects (3D platformer, racing, 2D match-3, 3D scene); custom project support and Web, Linux, Windows export.
 - **Blender**: real model import, scene assembly, GLB and .blend export, PBR preview render, optional mesh decimation.
 - **ImageMagick, FFmpeg, Tiled and glTF Transform**: asset optimization, authorized audio conversion and map export.
 - **Asset catalog**: curated downloads plus Poly Haven and ambientCG metadata search and a directory of additional asset sources.
 
 See [Toolchain guide](docs/TOOLCHAIN.md) and [catalog](integrations/catalog.json). The browser workflows remain available unchanged. Run the Godot or Asset workflow from Actions for the desired task.
+
+## Unity 6
+The Unity adapter generates native editable Unity 6/URP projects from declarative level specifications, with imported assets, third-person controls, vehicles, mission state and PBR materials. Run **Unity 6 - generate, test and export** for license-free project source or an authorized native Unity build. See [Unity setup](docs/UNITY.md) and [example](unity-games/marina.json).

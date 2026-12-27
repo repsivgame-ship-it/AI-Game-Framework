@@ -28,13 +28,6 @@
       "dimension": "3D",
       "license": "MIT; assets CC0",
       "description": "Ready-made Mini Arena scene and environment"
-    },
-    "kenney-city-builder": {
-      "repo": "KenneyNL/Starter-Kit-City-Builder",
-      "ref": "4535092b740b378b700efd9df9e27a631815b84a",
-      "dimension": "3D",
-      "license": "MIT; assets CC0",
-      "description": "City-building grid, place/remove structures, camera, sample city and save/load"
     }
   },
   "assets": {
@@ -74,5 +67,13 @@
       "url": "https://kaylousberg.com",
       "license": "Check individual pack"
     }
+  },
+  "unity": {
+    "version": "6000.0.62f1",
+    "pipeline": "URP 17.0.4",
+    "importer": "glTFast 6.10.0",
+    "generator": "tools/unity_prepare.py",
+    "workflow": ".github/workflows/unity.yml",
+    "license": "Unity editor activation required for native builds; source generation does not require activation"
   }
 }

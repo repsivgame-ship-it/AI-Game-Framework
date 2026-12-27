@@ -1,0 +1,111 @@
+name: Unity 6 - generate, test and export
+on:
+  push:
+    branches: [main]
+    paths:
+      - "integrations/unity/**"
+      - "unity-games/**"
+      - "tools/unity_prepare.py"
+      - "tests/test_unity_prepare.py"
+      - ".github/workflows/unity.yml"
+  workflow_dispatch:
+    inputs:
+      config:
+        description: "Unity game JSON under unity-games/"
+        type: string
+        default: unity-games/marina.json
+      config_json:
+        description: "Optional full inline Unity game specification"
+        type: string
+        required: false
+      target:
+        description: "Source export (no license) or actual Unity build (license required)"
+        type: choice
+        options: [source, WebGL, StandaloneWindows64, StandaloneLinux64]
+        default: source
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate generator
+        run: python3 -m unittest discover -s tests -p test_unity_prepare.py -v
+      - name: Select game configuration
+        env:
+          CONFIG: ${{ inputs.config || 'unity-games/marina.json' }}
+          INLINE: ${{ inputs.config_json }}
+        run: |
+          python3 - <<'PY'
+          import json,os,re,pathlib
+          p=os.environ['CONFIG']
+          assert re.fullmatch(r'unity-games/[A-Za-z0-9_-]+\.json',p), 'Invalid config path'
+          c=json.loads(os.environ['INLINE']) if os.environ.get('INLINE') else json.loads(pathlib.Path(p).read_text())
+          pathlib.Path('unity-games/dispatch.json').write_text(json.dumps(c))
+          PY
+      - name: Generate project and verify every licensed asset
+        run: |
+          python3 tools/unity_prepare.py unity-games/dispatch.json unity-generated
+          test -s unity-generated/Assets/Art/models/car.glb || test -s unity-generated/ASSET-CREDITS.json
+          mkdir -p unity-output
+          (cd unity-generated && zip -qr ../unity-output/Unity-Project.zip .)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Unity-Project
+          path: unity-output/Unity-Project.zip
+  build:
+    if: github.event_name == 'workflow_dispatch' && inputs.target != 'source' && github.ref == 'refs/heads/main'
+    needs: source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: Unity-Project
+      - name: Extract project
+        run: |
+          mkdir -p unity-generated
+          unzip -q Unity-Project.zip -d unity-generated
+      - name: Require authorized Unity activation
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          if [ -z "$UNITY_EMAIL" ] || [ -z "$UNITY_PASSWORD" ] || { [ -z "$UNITY_LICENSE" ] && [ -z "$UNITY_SERIAL" ]; }; then
+            echo "::error::Unity activation not configured. Source export is available; configure an authorized license per docs/UNITY.md."
+            exit 1
+          fi
+      - name: Unity editor scene generation and native build
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: unity-generated
+          unityVersion: 6000.0.62f1
+          targetPlatform: ${{ inputs.target }}
+          buildMethod: AIGameFramework.WorldBuilder.Build
+          versioning: None
+          allowDirtyBuild: true
+      - name: Verify native output and package
+        run: |
+          test -d unity-generated/BuildOutput
+          if [ "${{ inputs.target }}" = WebGL ]; then test -s unity-generated/BuildOutput/WebGL/index.html; fi
+          cp unity-generated/ASSET-CREDITS.json unity-generated/BuildOutput/
+          cp LICENSE unity-generated/BuildOutput/FRAMEWORK-LICENSE.txt
+          (cd unity-generated/BuildOutput && zip -qr ../../Unity-Game.zip .)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Unity-Game-${{ inputs.target }}
+          path: Unity-Game.zip
