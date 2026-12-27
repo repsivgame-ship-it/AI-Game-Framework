@@ -12,7 +12,7 @@ on:
       starter:
         description: "Official Kenney starter, or custom"
         type: choice
-        options: [kenney-platformer, kenney-racing, kenney-match3, kenney-scene, custom]
+        options: [kenney-platformer, kenney-racing, kenney-match3, kenney-scene, kenney-city-builder, custom]
         default: kenney-platformer
       project:
         description: "Custom Godot project under godot-projects/ (only when custom)"
@@ -32,7 +32,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        starter: ${{ fromJSON(inputs.starter && format('[{0}]',toJSON(inputs.starter)) || '["kenney-match3","kenney-platformer","kenney-racing","kenney-scene"]') }}
+        starter: ${{ fromJSON(inputs.starter && format('[{0}]',toJSON(inputs.starter)) || '["kenney-match3","kenney-platformer","kenney-racing","kenney-scene","kenney-city-builder"]') }}
     env:
       STARTER: ${{ matrix.starter }}
       PLATFORM: ${{ inputs.platform || 'web' }}

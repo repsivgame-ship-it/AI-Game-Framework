@@ -8,6 +8,7 @@ The Godot workflow installs the official editor and matching export templates, d
 - kenney-platformer: 3D platformer with controller, camera, coins, double jump and gamepad.
 - kenney-racing: arcade vehicle controller and GridMap track.
 - kenney-match3: 2D match-three template and effects.
+- kenney-city-builder: grid-based city building, structure assets, camera, save/load and sample map.
 - kenney-scene: Mini Arena assets and a 3D scene foundation, not a game.
 
 Source: integrations/catalog.json. Each upstream project is pinned to a Git commit. All are MIT code with CC0 assets; retain the included license. Sound effects are included as authored in the starter projects; no external music is retrieved.
@@ -23,7 +24,7 @@ Assets - Blender, textures, maps and conversion accepts a recipe JSON. Tools are
 | image | existing image; max_size | PNG/JPG/WebP |
 | tiled | existing .tmx | Tiled JSON map |
 | audio | authorized local assets/*.wav etc. only | WAV/OGG via FFmpeg |
-| gltf-optimize | existing GLB | optimized GLB via glTF Transform CLI |
+| gltf-optimize | existing GLB | optimized GLB via glTF Transform CLI (output size depends on input and settings) |
 
 Example:
 ```json

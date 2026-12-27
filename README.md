@@ -28,7 +28,7 @@ See AGENTS.md, core/config.mjs, plugins/example.mjs and assets/README.md. Plugin
 MIT for framework code; dependencies and imported assets retain their own licenses.
 
 ## Real toolchain expansion
-- **Godot**: four pinned upstream Kenney starter projects (3D platformer, racing, 2D match-3, 3D scene); custom project support and Web, Linux, Windows export.
+- **Godot**: five pinned upstream Kenney projects (3D platformer, racing, 2D match-3, city builder, 3D scene); custom project support and Web, Linux, Windows export.
 - **Blender**: real model import, scene assembly, GLB and .blend export, PBR preview render, optional mesh decimation.
 - **ImageMagick, FFmpeg, Tiled and glTF Transform**: asset optimization, authorized audio conversion and map export.
 - **Asset catalog**: curated downloads plus Poly Haven and ambientCG metadata search and a directory of additional asset sources.

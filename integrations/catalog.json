@@ -1,20 +1,78 @@
 {
   "version": 1,
   "godot": {
-    "kenney-platformer": {"repo":"KenneyNL/Starter-Kit-3D-Platformer","ref":"3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0","dimension":"3D","license":"MIT; assets CC0","description":"Character controller, double jump, coins, moving platforms, gamepad and cameras"},
-    "kenney-racing": {"repo":"KenneyNL/Starter-Kit-Racing","ref":"2f2e5f2646dda89cb21d4e8539bab60c6e955dc8","dimension":"3D","license":"MIT; assets CC0","description":"Vehicle physics/controller, track GridMap and car models"},
-    "kenney-match3": {"repo":"KenneyNL/Starter-Kit-Match-3","ref":"4ddb3d2a50cbf247c79cafe9e7884d7d8f99c012","dimension":"2D","license":"MIT; assets CC0","description":"Match-3 gameplay, sprites, particles, swaps and score"},
-    "kenney-scene": {"repo":"KenneyNL/Starter-Kit-Basic-Scene","ref":"a6927e66ff8dd8e173660ce4825abe773c65f683","dimension":"3D","license":"MIT; assets CC0","description":"Ready-made Mini Arena scene and environment"}
+    "kenney-platformer": {
+      "repo": "KenneyNL/Starter-Kit-3D-Platformer",
+      "ref": "3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0",
+      "dimension": "3D",
+      "license": "MIT; assets CC0",
+      "description": "Character controller, double jump, coins, moving platforms, gamepad and cameras"
+    },
+    "kenney-racing": {
+      "repo": "KenneyNL/Starter-Kit-Racing",
+      "ref": "2f2e5f2646dda89cb21d4e8539bab60c6e955dc8",
+      "dimension": "3D",
+      "license": "MIT; assets CC0",
+      "description": "Vehicle physics/controller, track GridMap and car models"
+    },
+    "kenney-match3": {
+      "repo": "KenneyNL/Starter-Kit-Match-3",
+      "ref": "4ddb3d2a50cbf247c79cafe9e7884d7d8f99c012",
+      "dimension": "2D",
+      "license": "MIT; assets CC0",
+      "description": "Match-3 gameplay, sprites, particles, swaps and score"
+    },
+    "kenney-scene": {
+      "repo": "KenneyNL/Starter-Kit-Basic-Scene",
+      "ref": "a6927e66ff8dd8e173660ce4825abe773c65f683",
+      "dimension": "3D",
+      "license": "MIT; assets CC0",
+      "description": "Ready-made Mini Arena scene and environment"
+    },
+    "kenney-city-builder": {
+      "repo": "KenneyNL/Starter-Kit-City-Builder",
+      "ref": "4535092b740b378b700efd9df9e27a631815b84a",
+      "dimension": "3D",
+      "license": "MIT; assets CC0",
+      "description": "City-building grid, place/remove structures, camera, sample city and save/load"
+    }
   },
   "assets": {
-    "khronos-avocado": {"url":"https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Avocado/glTF-Binary/Avocado.glb","sha256":"ccc9c3ce56423720b09399c2351537207cd5a65f859f9e6e2f30922762f3abd4","filename":"Avocado.glb","license":"CC0-1.0","credit":"Microsoft / Khronos glTF Sample Assets","source":"https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Avocado"}
+    "khronos-avocado": {
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Avocado/glTF-Binary/Avocado.glb",
+      "sha256": "ccc9c3ce56423720b09399c2351537207cd5a65f859f9e6e2f30922762f3abd4",
+      "filename": "Avocado.glb",
+      "license": "CC0-1.0",
+      "credit": "Microsoft / Khronos glTF Sample Assets",
+      "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Avocado"
+    }
   },
   "providers": {
-    "polyhaven":{"url":"https://polyhaven.com","api":"https://api.polyhaven.com","license":"CC0; API terms apply"},
-    "ambientcg":{"url":"https://ambientcg.com","api":"https://ambientcg.com/api/v2/full_json","license":"CC0"},
-    "kenney":{"url":"https://kenney.nl/assets","license":"CC0 asset packs; check each pack"},
-    "quaternius":{"url":"https://quaternius.com","license":"Check individual pack"},
-    "opengameart":{"url":"https://opengameart.org","license":"Check individual visual asset"},
-    "kaykit":{"url":"https://kaylousberg.com","license":"Check individual pack"}
+    "polyhaven": {
+      "url": "https://polyhaven.com",
+      "api": "https://api.polyhaven.com",
+      "license": "CC0; API terms apply"
+    },
+    "ambientcg": {
+      "url": "https://ambientcg.com",
+      "api": "https://ambientcg.com/api/v2/full_json",
+      "license": "CC0"
+    },
+    "kenney": {
+      "url": "https://kenney.nl/assets",
+      "license": "CC0 asset packs; check each pack"
+    },
+    "quaternius": {
+      "url": "https://quaternius.com",
+      "license": "Check individual pack"
+    },
+    "opengameart": {
+      "url": "https://opengameart.org",
+      "license": "Check individual visual asset"
+    },
+    "kaykit": {
+      "url": "https://kaylousberg.com",
+      "license": "Check individual pack"
+    }
   }
 }
