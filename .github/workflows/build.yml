@@ -57,7 +57,7 @@ jobs:
           ASSET_RECIPE: ${{ inputs.asset_recipe_json }}
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends blender ffmpeg imagemagick tiled
+          sudo apt-get install -y --no-install-recommends blender python3-numpy ffmpeg imagemagick tiled
           python -c 'import json,os,pathlib; pathlib.Path("run-recipe.json").write_text(json.dumps(json.loads(os.environ["ASSET_RECIPE"])))'
           python tools/pipeline.py run run-recipe.json assets/generated
           python tools/merge-assets.py

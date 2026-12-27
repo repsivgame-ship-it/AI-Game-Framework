@@ -30,7 +30,7 @@ jobs:
       - name: Install existing tools
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends blender ffmpeg imagemagick tiled
+          sudo apt-get install -y --no-install-recommends blender python3-numpy ffmpeg imagemagick tiled
           blender --version | head -1
           ffmpeg -version | head -1
           convert --version | head -1

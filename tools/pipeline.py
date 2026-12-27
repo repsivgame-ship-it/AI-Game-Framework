@@ -17,7 +17,7 @@ def digest(p):
 def download(url,p,sha=None):
     check_url(url);p.parent.mkdir(parents=True,exist_ok=True)
     # No redirect for arbitrary asset URLs; curated codeload URLs are direct.
-    run(["curl","--fail","--silent","--show-error","--proto","=https","--max-time","120","--max-filesize",LIMIT,"-o",p,url])
+    run(["curl","--fail","--silent","--show-error","--proto","=https","--user-agent","AI-Game-Framework/0.2 (https://github.com/repsivgame-ship-it/AI-Game-Framework)","--max-time","120","--max-filesize",LIMIT,"-o",p,url])
     if not p.is_file() or p.stat().st_size>LIMIT: raise ValueError("Invalid download")
     if sha and digest(p)!=sha.lower(): p.unlink();raise ValueError("SHA256 mismatch")
 def under(base,p,exists=False):
