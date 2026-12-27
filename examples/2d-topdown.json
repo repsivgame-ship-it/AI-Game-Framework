@@ -1,0 +1,20 @@
+{
+  "title": "Garden Trail",
+  "template": "2d-topdown",
+  "seed": 4,
+  "world": {
+    "size": 64,
+    "collectibles": 8,
+    "obstacles": 14
+  },
+  "player": {
+    "speed": 7
+  },
+  "modules": [
+    "inventory",
+    "quest",
+    "save"
+  ],
+  "assets": [],
+  "plugins": []
+}

@@ -1,0 +1,55 @@
+name: Build and verify games
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      config:
+        description: "Configuration path (game.json, examples/name.json, games/name.json)"
+        default: game.json
+        type: string
+  workflow_call:
+    inputs:
+      config:
+        type: string
+        default: game.json
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        config: ${{ fromJSON(inputs.config && format('[{0}]', toJSON(inputs.config)) || '["game.json","examples/2d.json","examples/2d-topdown.json","examples/3d-race.json"]') }}
+    env:
+      GAME_CONFIG: ${{ matrix.config }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:game
+      - name: Package
+        run: |
+          mkdir -p output
+          (cd dist && zip -qr ../output/game.zip .)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: game-${{ strategy.job-index }}
+          path: |
+            output/game.zip
+            dist/assets/credits.json
+            test-results/**/game.png
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: failure-${{ strategy.job-index }}
+          path: test-results/
+          if-no-files-found: ignore

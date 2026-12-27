@@ -1,0 +1,20 @@
+{
+  "title": "Meadow Sprint",
+  "template": "3d-time-trial",
+  "seed": 12,
+  "world": {
+    "size": 64,
+    "collectibles": 8,
+    "obstacles": 16
+  },
+  "player": {
+    "speed": 9
+  },
+  "modules": [
+    "timer",
+    "quest",
+    "inventory"
+  ],
+  "assets": [],
+  "plugins": []
+}

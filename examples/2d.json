@@ -1,0 +1,26 @@
+{
+  "title": "Sunset Relay",
+  "template": "2d-platform",
+  "seed": 7,
+  "world": {
+    "size": 64,
+    "collectibles": 6,
+    "obstacles": 9
+  },
+  "player": {
+    "speed": 7
+  },
+  "modules": [
+    "inventory",
+    "quest",
+    "timer",
+    "save"
+  ],
+  "theme": {
+    "sky": "#1c2945",
+    "ground": "#517a9b",
+    "accent": "#ffc365"
+  },
+  "assets": [],
+  "plugins": []
+}

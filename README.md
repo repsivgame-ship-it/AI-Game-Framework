@@ -1,7 +1,28 @@
 # AI Game Framework
 
-GitHub Actions toolkit for AI-authored 2D and 3D games. Separate from Sandboxgameengine.
+GitHub Actions toolkit for AI-authored 2D and 3D games. Separate from Sandboxgameengine. No paid AI API, no dashboard and no new renderer.
 
-Initial target: browser games using Phaser or Babylon.js. Agents supply source code and game.json; workflows validate, build and package it. No AI API key required for builds. Additional engines and modules can be added by contributors.
+## Create a game
+1. Edit game.json (or copy an example to games/name.json). AI agents can see AGENTS.md.
+2. Open **Actions → Build and verify games → Run workflow**, select configuration path.
+3. Download the game artifact after successful test, unpack game.zip and serve the directory using e.g. python -m http.server 8000. Open localhost:8000. Games are bundled for offline use via local HTTP; no runtime CDN required.
 
-Status: early development, not a finished V1.0.
+## What's included
+- Phaser 3.90: side-scrolling platform and top-down exploration.
+- Babylon.js 7: 3D exploration and timed scoring variant, camera, environment, simple movement/collision and lighting.
+- Seeded layouts, configurable collectible goals, motion, touch controls, pause/restart, HUD.
+- Optional inventory, quest goal, economy, timer, save and dialogue state.
+- Trusted JS plugins, local visual asset pipeline and hash-checked HTTPS asset imports.
+- Automatic unit tests and Chromium gameplay smoke tests, screenshots and ZIP export.
+- Push/PR builds of all four examples and manual config selection.
+
+These are functional starter templates with stylized procedural visuals, not photorealistic games. The time-trial variant measures time rather than simulating vehicles. Advanced physics, NPC AI, multiplayer, Godot and high-quality asset libraries are not bundled yet.
+
+## Local development
+Requires Node 22+ and npm. npm ci; npm test; npm run build; npx playwright install chromium; npm run test:game; npm run preview. Select alternative project with GAME_CONFIG=examples/2d.json npm run build (PowerShell: set $env:GAME_CONFIG first). Use CHROMIUM_PATH optionally for existing Chromium.
+
+## Extension
+See AGENTS.md, core/config.mjs, plugins/example.mjs and assets/README.md. Plugins run trusted JavaScript during gameplay. Engine adapters expose game.scene and game.player (Phaser after scene creation; Babylon immediately), so extensions can access the native engine.  Don't execute unreviewed plugins from strangers. Asset attribution is copied into export. External asset downloads are opt-in, have allowlisted hosts, size caps and SHA256 verification; licenses are declared by the author, not automatically verified.
+
+## License
+MIT for framework code; dependencies and imported assets retain their own licenses.

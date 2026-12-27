@@ -1,0 +1,22 @@
+{
+  "name": "ai-game-framework",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node tools/prepare.mjs --validate",
+    "build": "node tools/prepare.mjs && vite build .generated --base=./ --outDir ../dist --emptyOutDir",
+    "test": "node --test tests/unit.test.mjs",
+    "test:game": "playwright test",
+    "preview": "vite preview .generated --host 127.0.0.1 --outDir ../dist"
+  },
+  "dependencies": {
+    "phaser": "3.90.0",
+    "@babylonjs/core": "7.0.0",
+    "@babylonjs/loaders": "7.0.0"
+  },
+  "devDependencies": {
+    "vite": "6.1.0",
+    "@playwright/test": "1.51.1"
+  }
+}

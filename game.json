@@ -1,0 +1,26 @@
+{
+  "title": "Island Courier",
+  "template": "3d-explore",
+  "seed": 15,
+  "world": {
+    "size": 64,
+    "collectibles": 8,
+    "obstacles": 18
+  },
+  "player": {
+    "speed": 7
+  },
+  "modules": [
+    "inventory",
+    "quest",
+    "timer",
+    "save"
+  ],
+  "theme": {
+    "sky": "#a5c9d9",
+    "ground": "#547d60",
+    "accent": "#f8bf60"
+  },
+  "assets": [],
+  "plugins": []
+}

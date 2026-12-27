@@ -1,0 +1,7 @@
+
+import test from 'node:test';import assert from 'node:assert/strict';import {validate,random} from '../core/config.mjs';import {createSession} from '../core/session.mjs';import {readFile} from 'node:fs/promises';
+const base={title:'Test',template:'2d-platform',world:{collectibles:2},modules:['inventory','quest','economy','save','dialogue']};
+test('examples validate',async()=>{for(const f of ['game.json','examples/2d.json','examples/2d-topdown.json','examples/3d-race.json'])assert.ok(validate(JSON.parse(await readFile(f,'utf8'))));});
+test('rejects invalid input and unsafe assets',()=>{for(const patch of [{template:'bad'},{world:{size:1000}},{plugins:['../x.mjs']},{modules:['unknown']},{assets:[{name:'a.png',path:'assets/../a.png',license:'owned',credit:'a',sha256:'a'.repeat(64)}]}])assert.throws(()=>validate({...base,...patch}));});
+test('seed reproducibility',()=>{const a=random(9),b=random(9);assert.deepEqual([a(),a(),a()],[b(),b(),b()]);});
+test('collect, inventory, economy, event, win and saved state',()=>{const map=new Map(),storage={getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};const c=validate(base),s=createSession(c,storage);let wins=0;s.on('win',()=>wins++);assert.equal(s.collect(0),true);assert.equal(s.collect(0),false);s.tick(.1);s.say('hello');s.collect(1);assert.equal(s.state.coins,20);assert.equal(s.state.inventory.length,2);assert.equal(s.state.won,true);assert.equal(wins,1);const other=createSession(c,storage);other.load();assert.equal(other.state.score,2);other.reset();assert.equal(map.size,0);});
