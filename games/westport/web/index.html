@@ -1,0 +1,11 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><title>WESTPORT – Open World</title><link rel="stylesheet" href="./style.css"></head><body>
+<canvas id="view" tabindex="0"></canvas>
+<div id="loading"><h1>WESTPORT</h1><p id="load-status">Stadt und Modelle werden geladen …</p><div class="loading-track"><i></i></div></div>
+<header id="hud" hidden><div class="brand">WESTPORT <small>MARINA DISTRICT</small></div><div class="mission"><small id="objective-type">FREIE ERKUNDUNG</small><strong id="objective">Besuche die Promenade</strong><span id="distance"></span></div><div class="bank"><span id="money">0 €</span><small id="progress">0 / 5 Aufträge</small></div><button id="pause" aria-label="Pause">Ⅱ</button></header>
+<div id="map-box" hidden><canvas id="minimap" width="180" height="180"></canvas><span>N</span></div>
+<div id="speed" hidden><strong id="kmh">0</strong><small>KM/H</small></div>
+<div id="interaction" hidden>Drücke E</div>
+<div id="info" hidden>WASD · Maus ziehen: Kamera · E: Fahrzeug · Shift: Sprint</div>
+<nav id="touch" hidden><div class="dpad"><button data-key="KeyW">↑</button><button data-key="KeyA">←</button><button data-key="KeyS">↓</button><button data-key="KeyD">→</button></div><div class="actions"><button id="use">E</button><button data-key="ShiftLeft">RUN</button></div></nav>
+<section id="menu" hidden><div class="menu-card"><small>MARINA DISTRICT</small><h1>WESTPORT</h1><p>Erkunde die Stadt, steige in deinen Wagen und erledige fünf Aufträge in deinem eigenen Tempo.</p><button id="start">Stadt betreten</button><span>Steuerung: WASD / Pfeile · Mausziehen · E</span><a href="./art/credits.json" target="_blank">Asset-Nachweise</a></div></section>
+<script type="module" src="./main.js"></script></body></html>

@@ -1,0 +1,40 @@
+import { chromium } from '@playwright/test';
+import { spawn } from 'node:child_process';
+import { mkdir } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+await mkdir('output',{recursive:true});
+const server=spawn('python3',['-m','http.server','4178','--bind','127.0.0.1','--directory','games/westport/dist'],{stdio:'ignore'});
+let browser,page;
+try{
+ await new Promise(r=>setTimeout(r,1000));
+ browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']});
+ page=await browser.newPage({viewport:{width:1280,height:720}});
+ page.on('console',m=>{if(m.type()==='error'||m.type()==='warning')console.log(m.type(),m.text())});
+ page.on('pageerror',e=>console.error('pageerror',e));
+ await page.goto('http://127.0.0.1:4178/',{waitUntil:'domcontentloaded'});
+ await page.waitForFunction(()=>window.__westport?.ready||window.__westportError,{},{timeout:180000});
+ assert.equal(await page.evaluate(()=>window.__westportError),undefined);
+ assert.deepEqual(await page.evaluate(()=>window.__westport.assets),{characters:11,vehicles:5});
+ await page.locator('#start').click();
+ await page.waitForTimeout(1000);
+ await page.screenshot({path:'output/westport-walking.png',timeout:60000});
+ await page.keyboard.press('KeyE');
+ assert.equal(await page.evaluate(()=>window.__westport.carMode),true);
+ const before=await page.evaluate(()=>window.__westport.position());
+ await page.keyboard.down('KeyW'); await page.waitForTimeout(2600); await page.keyboard.up('KeyW');
+ const after=await page.evaluate(()=>window.__westport.position());
+ assert.ok(Math.hypot(after.x-before.x,after.z-before.z)>.1,'vehicle did not move');
+ await page.screenshot({path:'output/westport-driving.png',timeout:60000});
+ await page.keyboard.press('KeyE');
+ assert.equal(await page.evaluate(()=>window.__westport.carMode),false);
+ const a=await page.evaluate(()=>window.__westport.position());
+ await page.keyboard.down('KeyW'); await page.waitForTimeout(2300); await page.keyboard.up('KeyW');
+ const b=await page.evaluate(()=>window.__westport.position());
+ assert.ok(Math.hypot(a.x-b.x,a.z-b.z)>.03,'player did not move');
+ await page.keyboard.press('Escape');
+ assert.equal(await page.evaluate(()=>window.__westport.mode),'pause');
+ await page.locator('#start').click();
+ assert.equal(await page.evaluate(()=>window.__westport.mode),'play');
+ console.log('WESTPORT_TEST_OK: licensed models, walk, drive, enter/exit, pause/resume.');
+}catch(e){console.error(e);if(page)await page.screenshot({path:'output/westport-error.png',timeout:20000}).catch(()=>{});process.exitCode=1}
+finally{await browser?.close();server.kill();}

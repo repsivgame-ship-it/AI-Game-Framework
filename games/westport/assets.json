@@ -1,0 +1,226 @@
+[
+  {
+    "path": "textures/asphalt-diff.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_diff_1k.jpg",
+    "md5": "fa19772d4817754c3efab708c651f5a8",
+    "sha256": null,
+    "license": "CC0-1.0",
+    "credit": "Poly Haven \u2014 asphalt_02"
+  },
+  {
+    "path": "textures/asphalt-normal.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_nor_gl_1k.jpg",
+    "md5": "338da8de636ea36133170578cac82e8e",
+    "sha256": null,
+    "license": "CC0-1.0",
+    "credit": "Poly Haven \u2014 asphalt_02"
+  },
+  {
+    "path": "textures/asphalt-arm.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_arm_1k.jpg",
+    "md5": "33820445f43af5e5ee484674b6939271",
+    "sha256": null,
+    "license": "CC0-1.0",
+    "credit": "Poly Haven \u2014 asphalt_02"
+  },
+  {
+    "path": "textures/pavement-diff.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_pavement/concrete_pavement_diff_1k.jpg",
+    "md5": "b7a0d071a3406d55a1c3e9a73a06df03",
+    "sha256": null,
+    "license": "CC0-1.0",
+    "credit": "Poly Haven \u2014 concrete_pavement"
+  },
+  {
+    "path": "textures/pavement-normal.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_pavement/concrete_pavement_nor_gl_1k.jpg",
+    "md5": "025a1d4e910cf3e5b3d63ada43a791d8",
+    "sha256": null,
+    "license": "CC0-1.0",
+    "credit": "Poly Haven \u2014 concrete_pavement"
+  },
+  {
+    "path": "textures/pavement-arm.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_pavement/concrete_pavement_arm_1k.jpg",
+    "md5": "92d5d1f6449deacd7dbd13d1dff26741",
+    "sha256": null,
+    "license": "CC0-1.0",
+    "credit": "Poly Haven \u2014 concrete_pavement"
+  },
+  {
+    "path": "textures/brick-diff.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_wall_02/brick_wall_02_diff_1k.jpg",
+    "md5": "d4c28c3edba875937e01d635a470b5c1",
+    "sha256": null,
+    "license": "CC0-1.0",
+    "credit": "Poly Haven \u2014 brick_wall_02"
+  },
+  {
+    "path": "textures/brick-normal.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_wall_02/brick_wall_02_nor_gl_1k.jpg",
+    "md5": "9fbe3b878365729ddd54c3510f8e6ec6",
+    "sha256": null,
+    "license": "CC0-1.0",
+    "credit": "Poly Haven \u2014 brick_wall_02"
+  },
+  {
+    "path": "textures/brick-arm.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_wall_02/brick_wall_02_arm_1k.jpg",
+    "md5": "7e5acf7824b13d987ab1deac7fa29b1c",
+    "sha256": null,
+    "license": "CC0-1.0",
+    "credit": "Poly Haven \u2014 brick_wall_02"
+  },
+  {
+    "path": "textures/facade-diff.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_tile_facade/concrete_tile_facade_diff_1k.jpg",
+    "md5": "73a90c8d921e477164100855aad21bc6",
+    "sha256": null,
+    "license": "CC0-1.0",
+    "credit": "Poly Haven \u2014 concrete_tile_facade"
+  },
+  {
+    "path": "textures/facade-normal.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_tile_facade/concrete_tile_facade_nor_gl_1k.jpg",
+    "md5": "1433f810643d6bcbf50abdaf98fe9022",
+    "sha256": null,
+    "license": "CC0-1.0",
+    "credit": "Poly Haven \u2014 concrete_tile_facade"
+  },
+  {
+    "path": "textures/facade-arm.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_tile_facade/concrete_tile_facade_arm_1k.jpg",
+    "md5": "d123208761adb829b634024d1fe60fd9",
+    "sha256": null,
+    "license": "CC0-1.0",
+    "credit": "Poly Haven \u2014 concrete_tile_facade"
+  },
+  {
+    "path": "models/street_lamp_01/street_lamp_01_1k.gltf",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/street_lamp_01/street_lamp_01_1k.gltf",
+    "md5": "d29d1fc30bbdad99a58371754f144e65",
+    "sha256": null,
+    "license": "CC0-1.0",
+    "credit": "Poly Haven \u2014 street_lamp_01"
+  },
+  {
+    "path": "models/street_lamp_01/textures/street_lamp_01_arm_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/street_lamp_01/street_lamp_01_arm_1k.jpg",
+    "md5": "63d980174db10cf22a1b175743c465c9",
+    "sha256": null,
+    "license": "CC0-1.0",
+    "credit": "Poly Haven \u2014 street_lamp_01"
+  },
+  {
+    "path": "models/street_lamp_01/textures/street_lamp_01_diff_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/street_lamp_01/street_lamp_01_diff_1k.jpg",
+    "md5": "82efb7531a25cda3ef8af2aff8ecccf7",
+    "sha256": null,
+    "license": "CC0-1.0",
+    "credit": "Poly Haven \u2014 street_lamp_01"
+  },
+  {
+    "path": "models/street_lamp_01/textures/street_lamp_01_nor_gl_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/street_lamp_01/street_lamp_01_nor_gl_1k.jpg",
+    "md5": "c27d8102c7e851a8f0f654bb959b9d67",
+    "sha256": null,
+    "license": "CC0-1.0",
+    "credit": "Poly Haven \u2014 street_lamp_01"
+  },
+  {
+    "path": "models/street_lamp_01/street_lamp_01.bin",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/street_lamp_01/street_lamp_01.bin",
+    "md5": "324bc6295e3962322514ddcfc7037b23",
+    "sha256": null,
+    "license": "CC0-1.0",
+    "credit": "Poly Haven \u2014 street_lamp_01"
+  },
+  {
+    "path": "models/painted_wooden_bench/painted_wooden_bench_1k.gltf",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/painted_wooden_bench/painted_wooden_bench_1k.gltf",
+    "md5": "784a49250144aa5299a93c1f3b6968d7",
+    "sha256": null,
+    "license": "CC0-1.0",
+    "credit": "Poly Haven \u2014 painted_wooden_bench"
+  },
+  {
+    "path": "models/painted_wooden_bench/textures/painted_wooden_bench_diff_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_bench/painted_wooden_bench_diff_1k.jpg",
+    "md5": "60c7d0f34f52b1003345d318e35f468d",
+    "sha256": null,
+    "license": "CC0-1.0",
+    "credit": "Poly Haven \u2014 painted_wooden_bench"
+  },
+  {
+    "path": "models/painted_wooden_bench/textures/painted_wooden_bench_nor_gl_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_bench/painted_wooden_bench_nor_gl_1k.jpg",
+    "md5": "08b74bebcff262c14beae35a4f7b3405",
+    "sha256": null,
+    "license": "CC0-1.0",
+    "credit": "Poly Haven \u2014 painted_wooden_bench"
+  },
+  {
+    "path": "models/painted_wooden_bench/textures/painted_wooden_bench_arm_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_bench/painted_wooden_bench_arm_1k.jpg",
+    "md5": "754ecc7f47b1e5d032e45e22334954f1",
+    "sha256": null,
+    "license": "CC0-1.0",
+    "credit": "Poly Haven \u2014 painted_wooden_bench"
+  },
+  {
+    "path": "models/painted_wooden_bench/painted_wooden_bench.bin",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/painted_wooden_bench/painted_wooden_bench.bin",
+    "md5": "ed331b50f955852f007313c1a75c2e2d",
+    "sha256": null,
+    "license": "CC0-1.0",
+    "credit": "Poly Haven \u2014 painted_wooden_bench"
+  },
+  {
+    "path": "sky.hdr",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/urban_street_01_1k.hdr",
+    "md5": "69ac95ef4aa6192317650a30a73d509e",
+    "sha256": null,
+    "license": "CC0-1.0",
+    "credit": "Poly Haven \u2014 urban_street_01"
+  },
+  {
+    "path": "actors/man.glb",
+    "url": "https://raw.githubusercontent.com/SirJoeYama/PrevizXR/main/public/assets/actors/man.glb",
+    "md5": null,
+    "sha256": "40c62848350df6d13cc6eed20f30c3406a7761542236d8a9f6c3a4060d005e97",
+    "license": "CC0-1.0",
+    "credit": "Quaternius (CC0), via PrevizXR"
+  },
+  {
+    "path": "actors/man-in-suit.glb",
+    "url": "https://raw.githubusercontent.com/SirJoeYama/PrevizXR/main/public/assets/actors/man-in-suit.glb",
+    "md5": null,
+    "sha256": "31ff1539e7a9a209d4eb1107e696d798fedc7e35d84a58bbabfdc0f1b8b73763",
+    "license": "CC0-1.0",
+    "credit": "Quaternius (CC0), via PrevizXR"
+  },
+  {
+    "path": "actors/woman.glb",
+    "url": "https://raw.githubusercontent.com/SirJoeYama/PrevizXR/main/public/assets/actors/woman.glb",
+    "md5": null,
+    "sha256": "bae371b11e0dcd5dbd26442025567ca9f7041781f3410259d6ec379bffcbac27",
+    "license": "CC0-1.0",
+    "credit": "Quaternius (CC0), via PrevizXR"
+  },
+  {
+    "path": "actors/woman-casual.glb",
+    "url": "https://raw.githubusercontent.com/SirJoeYama/PrevizXR/main/public/assets/actors/woman-casual.glb",
+    "md5": null,
+    "sha256": "99c4df0aaabd19022809facc68f5fb5f564d35df3a9893c273a31fdaacf68e96",
+    "license": "CC0-1.0",
+    "credit": "Quaternius (CC0), via PrevizXR"
+  },
+  {
+    "path": "models/car.glb",
+    "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CarConcept/glTF-Binary/CarConcept.glb",
+    "md5": null,
+    "sha256": "c272098089d78c5cd9fd9f24ff50ee8acf8d932c55f2d55fc10adb6c8998966b",
+    "license": "CC-BY-4.0",
+    "credit": "Eric Chadwick / Darmstadt Graphics Group, CarConcept, Khronos glTF Sample Assets"
+  }
+]
