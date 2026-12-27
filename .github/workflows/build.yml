@@ -13,12 +13,19 @@ on:
         description: "Optional inline game JSON (overrides config path)"
         required: false
         type: string
+      asset_recipe_json:
+        description: "Optional asset pipeline JSON with publish list"
+        required: false
+        type: string
   workflow_call:
     inputs:
       config:
         type: string
         default: game.json
       config_json:
+        type: string
+        required: false
+      asset_recipe_json:
         type: string
         required: false
 permissions:
@@ -44,6 +51,16 @@ jobs:
           INLINE_GAME_JSON: ${{ inputs.config_json }}
         run: |
           node --input-type=module -e 'import {mkdirSync,writeFileSync} from "node:fs"; const json=JSON.parse(process.env.INLINE_GAME_JSON); mkdirSync("games",{recursive:true}); writeFileSync("games/dispatch.json",JSON.stringify(json,null,2));'
+      - name: Generate and attach real assets
+        if: inputs.asset_recipe_json != ''
+        env:
+          ASSET_RECIPE: ${{ inputs.asset_recipe_json }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender ffmpeg imagemagick tiled
+          python -c 'import json,os,pathlib; pathlib.Path("run-recipe.json").write_text(json.dumps(json.loads(os.environ["ASSET_RECIPE"])))'
+          python tools/pipeline.py run run-recipe.json assets/generated
+          python tools/merge-assets.py
       - run: npm ci --no-audit --no-fund
       - run: npm test
       - run: npm run build

@@ -1,0 +1,58 @@
+name: Assets - Blender, textures, maps and conversion
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/pipeline.py'
+      - 'tools/blender/**'
+      - 'integrations/**'
+      - 'recipes/**'
+      - '.github/workflows/asset-pipeline.yml'
+  workflow_dispatch:
+    inputs:
+      recipe_json:
+        description: "Asset recipe JSON; empty runs Blender demo"
+        type: string
+        required: false
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install existing tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender ffmpeg imagemagick tiled
+          blender --version | head -1
+          ffmpeg -version | head -1
+          convert --version | head -1
+      - name: Select recipe
+        env:
+          INPUT_RECIPE: ${{ inputs.recipe_json }}
+        run: |
+          python - <<'PY'
+          import json,os,pathlib
+          data=json.loads(os.environ["INPUT_RECIPE"]) if os.environ.get("INPUT_RECIPE") else json.loads(pathlib.Path("recipes/asset-demo.json").read_text())
+          pathlib.Path("run-recipe.json").write_text(json.dumps(data))
+          PY
+      - name: Execute asset pipeline
+        run: python tools/pipeline.py run run-recipe.json output/assets
+      - name: Package assets
+        run: |
+          cd output/assets
+          zip -qr ../asset-pack.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asset-pack
+          path: |
+            output/asset-pack.zip
+            output/assets/provenance.json
+            output/assets/previews/

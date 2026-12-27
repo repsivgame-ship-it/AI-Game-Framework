@@ -1,0 +1,84 @@
+name: Godot - build real starter projects
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/pipeline.py'
+      - 'tools/godot-build.sh'
+      - 'integrations/catalog.json'
+      - '.github/workflows/godot.yml'
+  workflow_dispatch:
+    inputs:
+      starter:
+        description: "Official Kenney starter, or custom"
+        type: choice
+        options: [kenney-platformer, kenney-racing, kenney-match3, kenney-scene, custom]
+        default: kenney-platformer
+      project:
+        description: "Custom Godot project under godot-projects/ (only when custom)"
+        type: string
+        required: false
+      platform:
+        description: "Export platform"
+        type: choice
+        options: [web, linux, windows]
+        default: web
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        starter: ${{ fromJSON(inputs.starter && format('[{0}]',toJSON(inputs.starter)) || '["kenney-match3","kenney-platformer","kenney-racing","kenney-scene"]') }}
+    env:
+      STARTER: ${{ matrix.starter }}
+      PLATFORM: ${{ inputs.platform || 'web' }}
+      CUSTOM_PROJECT: ${{ inputs.project }}
+      GODOT_VERSION: '4.6-stable'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch official Godot and matching export templates
+        run: |
+          set -eux
+          url="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}"
+          curl -fL --retry 3 "$url/Godot_v${GODOT_VERSION}_linux.x86_64.zip" -o /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot-bin
+          chmod +x "/tmp/godot-bin/Godot_v${GODOT_VERSION}_linux.x86_64"
+          echo "/tmp/godot-bin" >> "$GITHUB_PATH"
+          echo "GODOT_BIN=/tmp/godot-bin/Godot_v${GODOT_VERSION}_linux.x86_64" >> "$GITHUB_ENV"
+          curl -fL --retry 3 "$url/Godot_v${GODOT_VERSION}_export_templates.tpz" -o /tmp/templates.tpz
+          unzip -q /tmp/templates.tpz -d /tmp/godot-templates
+          mkdir -p "$HOME/.local/share/godot/export_templates/${GODOT_VERSION/-/.}"
+          mv /tmp/godot-templates/templates/* "$HOME/.local/share/godot/export_templates/${GODOT_VERSION/-/.}/"
+      - name: Prepare project
+        run: |
+          if [ "$STARTER" = custom ]; then
+            python - <<'PY'
+          import os,pathlib,shutil
+          base=pathlib.Path("godot-projects").resolve()
+          src=pathlib.Path(os.environ["CUSTOM_PROJECT"]).resolve()
+          if not src.is_relative_to(base) or not (src/"project.godot").is_file(): raise ValueError("Invalid custom project")
+          shutil.copytree(src,"output/project",ignore=shutil.ignore_patterns(".godot",".git"))
+          PY
+          else
+            python tools/pipeline.py starter "$STARTER" output/project
+          fi
+      - name: Import, launch and export
+        run: bash tools/godot-build.sh output/project "$PLATFORM" output/export
+      - name: Package
+        run: |
+          (cd output/export && zip -qr ../game.zip .)
+          (cd output/project && zip -qr ../source.zip . -x '.godot/*')
+      - uses: actions/upload-artifact@v4
+        with:
+          name: godot-${{ matrix.starter }}-${{ env.PLATFORM }}
+          path: |
+            output/game.zip
+            output/source.zip
+            output/project/AGF-SOURCE.json
+            output/*.log

@@ -1,0 +1,43 @@
+name: Assets - search real asset libraries
+on:
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: "Asset catalog"
+        type: choice
+        options: [polyhaven, ambientcg, catalog]
+        default: polyhaven
+      query:
+        description: "Search term, e.g. wood, chair, rock"
+        type: string
+        default: wood
+      kind:
+        description: "Poly Haven asset type"
+        type: choice
+        options: [models, textures, hdris]
+        default: models
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PROVIDER: ${{ inputs.provider }}
+      QUERY: ${{ inputs.query }}
+      KIND: ${{ inputs.kind }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          mkdir -p output
+          if [ "$PROVIDER" = catalog ]; then
+            python tools/pipeline.py catalog > output/catalog.json
+          else
+            python tools/pipeline.py search "$PROVIDER" "$QUERY" --kind "$KIND" > output/results.json
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asset-discovery
+          path: output/

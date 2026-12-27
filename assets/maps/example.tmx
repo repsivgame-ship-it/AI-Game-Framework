@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.10.2" orientation="orthogonal" renderorder="right-down" width="12" height="8" tilewidth="32" tileheight="32" infinite="0" nextlayerid="2" nextobjectid="3">
+ <objectgroup id="1" name="Spawn points">
+  <object id="1" name="Player" x="64" y="64"><point/></object>
+  <object id="2" name="Goal" x="320" y="192"><point/></object>
+ </objectgroup>
+</map>

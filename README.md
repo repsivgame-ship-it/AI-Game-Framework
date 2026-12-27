@@ -16,7 +16,7 @@ GitHub Actions toolkit for AI-authored 2D and 3D games. Separate from Sandboxgam
 - Automatic unit tests and Chromium gameplay smoke tests, screenshots and ZIP export (configuration included separately).
 - Push/PR builds of all four examples and manual config selection.
 
-These are functional starter templates with stylized procedural visuals, not photorealistic games. The time-trial variant measures time rather than simulating vehicles. Advanced physics, NPC AI, multiplayer, Godot and high-quality asset libraries are not bundled yet.
+These are functional starter templates with stylized procedural visuals, not photorealistic games. The time-trial variant measures time rather than simulating vehicles. Advanced NPC AI and multiplayer are not bundled into the browser templates; see the native Godot adapter and asset workflow below.
 
 ## Local development
 Requires Node 22+ and npm. npm ci; npm test; npm run build; npx playwright install chromium; npm run test:game; npm run preview. Select alternative project with GAME_CONFIG=examples/2d.json npm run build (PowerShell: set $env:GAME_CONFIG first). Use CHROMIUM_PATH optionally for existing Chromium.
@@ -26,3 +26,11 @@ See AGENTS.md, core/config.mjs, plugins/example.mjs and assets/README.md. Plugin
 
 ## License
 MIT for framework code; dependencies and imported assets retain their own licenses.
+
+## Real toolchain expansion
+- **Godot**: four pinned upstream Kenney starter projects (3D platformer, racing, 2D match-3, 3D scene); custom project support and Web, Linux, Windows export.
+- **Blender**: real model import, scene assembly, GLB and .blend export, PBR preview render, optional mesh decimation.
+- **ImageMagick, FFmpeg, Tiled and glTF Transform**: asset optimization, authorized audio conversion and map export.
+- **Asset catalog**: curated downloads plus Poly Haven and ambientCG metadata search and a directory of additional asset sources.
+
+See [Toolchain guide](docs/TOOLCHAIN.md) and [catalog](integrations/catalog.json). The browser workflows remain available unchanged. Run the Godot or Asset workflow from Actions for the desired task.

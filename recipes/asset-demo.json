@@ -1,0 +1,43 @@
+{
+  "steps": [
+    {
+      "tool": "fetch",
+      "id": "khronos-avocado",
+      "output": "source/avocado.glb"
+    },
+    {
+      "tool": "blender",
+      "models": [
+        {
+          "input": "source/avocado.glb",
+          "name": "Real avocado",
+          "scale": 5
+        }
+      ],
+      "output": "models/avocado.glb",
+      "blend": "models/avocado.blend",
+      "preview": "previews/avocado.png"
+    },
+    {
+      "tool": "image",
+      "input": "previews/avocado.png",
+      "output": "previews/avocado.webp",
+      "max_size": 256
+    },
+    {
+      "tool": "tiled",
+      "input": "maps/example.tmx",
+      "output": "maps/example.json"
+    }
+  ],
+  "publish": [
+    {
+      "file": "models/avocado.glb",
+      "name": "avocado.glb"
+    },
+    {
+      "file": "previews/avocado.webp",
+      "name": "avocado.webp"
+    }
+  ]
+}
